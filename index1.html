@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>tp2</title>
+</head>
+
+<body>
+    <h4>1. Changer de style au clic</h4>
+    <div class="fond">
+        <button class="btn1" onclick="change()">clic</button>
+        <script>
+            function change() {
+                let div = document.querySelector(".fond");
+                let dov = document.querySelector(".btn1")
+                if (div.style.backgroundColor === "cornflowerblue") {
+                    div.style.backgroundColor = "chocolate";
+                    dov.style.backgroundColor = "chocolate";
+                } else {
+                    div.style.backgroundColor = "cornflowerblue";
+                    dov.style.backgroundColor = "cornflowerblue";
+                }
+            }
+        </script>
+    </div>
+    <h4>2. Afficher/Masquer le texte :</h4>
+    <div class="paragraphe">
+        <button id="btn2" onclick="paragraphe()">text</button>
+        <p id="pg">hey i am imane imane imane imane imane hhhhhhh</p>
+        <script>
+            function paragraphe() {
+                let btn = document.getElementById("btn2");
+                let text = document.getElementById("pg");
+                if (text.style.display === "none") {
+                    text.style.display = "block";
+                    btn.textContent = "Masquer";
+                } else {
+                    text.style.display = "none";
+                    btn.textContent = "afficher";
+                }
+            }
+        </script>
+    </div>
+    <h4>3. Formulaire de validation :</h4>
+    <form action="" class="champx">
+        <input id="nom" type="text" placeholder="nom">
+        <input id="email" type="text" placeholder="nom@gmail.com">
+        <input type="button" value="soumettre" onclick="valider()" class="btn-soume">
+        <p id="message" style="color:red;"></p>
+        <script>
+            function valider() {
+                let nom = document.getElementById("nom").value;
+                let email = document.getElementById("email").value;
+                let message = document.getElementById("message");
+                if (nom === "" || email === "") {
+                    message.textContent = "Veuillez remplir tous les champs";
+                } else {
+                    message.textContent = "";
+                    alert("le formulaire envoyé avec succés!");
+                }
+
+            }
+        </script>
+    </form>
+    <h4>4. Calculateur :</h4>
+    <p id="resultat"></p>
+    <div class="champ1">
+        <input type="number" id="a" value="0">
+        <input type="number" id="b" value="1">
+    </div>
+    <div class="champ2">
+        <input type="button" onclick="calcule('+')" value="+">
+        <input type="button" onclick="calcule('*')" value="*">
+        <input type="button" onclick="calcule('/')" value="/">
+        <input type="button" onclick="calcule('-')" value="-">
+    </div>
+    <script>
+        function calcule(operande) {
+            let a = parseFloat(document.getElementById("a").value);
+            let b = parseFloat(document.getElementById("b").value);
+            let res;
+
+            switch (operande) {
+                case "+": res = a + b; break;
+                case "-": res = a - b; break;
+                case "*": res = a * b; break;
+                case "/":
+                    if (b === 0) {
+                        document.getElementById("resultat").textContent = "Erreur";
+                        document.getElementById("resultat").style.color = "red";
+                        return;
+                    }
+                    res = a / b;
+                    break;
+            }
+            document.getElementById("resultat").textContent = "Resultat :" + res;
+        }
+    </script>
+    <!--calculatrice et exercice 5 existe dans un autre dossier dans TP2-->
+    <div class="ex6">
+        <h4>6. Menu déroulant animé :</h4>
+        <div>
+            <button class="dropdown" onclick="toggleMenu()"><span class="icon">≡</span></button>
+            <div class="panel">
+                <div class="item">Accueil</div>
+                <div class="item">À propos</div>
+                <div class="item">Services</div>
+                <div class="item">Contact</div>
+            </div>
+        </div>
+        <script>
+            function toggleMenu() {
+
+                let panel = document.querySelector(".panel");
+
+                if (panel.style.display === "block") {
+                    panel.style.display = "none";
+                } else {
+                    panel.style.display = "block";
+                }
+            }
+        </script>
+
+
+    </div>
+    <div class="ex7">
+        <h4>7. Timer en temps réel :</h4>
+        Timer: <span id="timer">00:00:00</span>
+        <script>
+            const timerDisplay = document.getElementById("timer");
+            let seconds = 0;
+            function formatTime(seconds) {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }
+
+            setInterval(function () {
+                seconds++;
+                timerDisplay.textContent = formatTime(seconds);
+            }, 1000);
+
+        </script>
+    </div>
+    <div class="exo8">
+        <h4>8. Événements de souris :</h4>
+        <div class="souris"></div>
+        <script>
+            let souris = document.querySelector(".souris");
+            souris.addEventListener("mouseenter", () => {
+                souris.style.background = "darkblue";
+            })
+            souris.addEventListener("mouseleave", () => {
+                souris.style.background = "lightblue";
+            })
+        </script>
+    </div>
+    <div class="ex9">
+        <h4>9.To-do</h4>
+        <div class="tab">
+            <h3>TO-Do</h3>
+            <input id="todoInput" type="text" placeholder="Ajouter une tache">
+            <button class="btn-todo">Ajouter</button>
+            <ul class="tache">
+
+            </ul>
+        </div>
+        <script>
+            let btnTodo = document.querySelector(".btn-todo");
+            let todotext = document.getElementById("todoInput");
+            let tache = document.querySelector(".tache");
+
+            btnTodo.addEventListener("click", () => {
+                if (todotext.value === "") return;
+
+                let li = document.createElement("li");
+                li.textContent = todotext.value;
+                li.style.listStyle = "none";
+                li.style.color = "purple";
+
+                let delbtn = document.createElement("button");
+                delbtn.textContent = "✔";
+                delbtn.style.backgroundColor = "white";
+                delbtn.style.color = "purple";
+                delbtn.style.border = "none";
+                delbtn.style.marginLeft = "75%";
+                delbtn.style.marginTop = "5px";
+                delbtn.style.cursor = "pointer";
+
+                delbtn.addEventListener("click", () => {
+                    li.remove();
+                })
+                li.appendChild(delbtn);
+                tache.appendChild(li);
+                todotext.value = "";
+            })
+        </script>
+    </div>
+    <div class="ex10">
+        <h4>10.Modal de notification:</h4>
+
+        <button id="openm">Ouvrir</button>
+
+
+        <div id="modal">
+            <div class="modal-content">
+                <p>vous avez une notification</p>
+                <button id="closem">Fermer</button>
+            </div>
+        </div>
+        <script>
+            let openm = document.getElementById("openm");
+            let closem = document.getElementById("closem");
+
+
+            openm.addEventListener("click", () => {
+                document.getElementById("modal").style.display = "block";
+            })
+            closem.addEventListener("click", () => {
+                document.getElementById("modal").style.display = "none";
+            })
+        </script>
+    </div>
+    <div class="ex11">
+        <h4>11. Filtrage de tableau :</h4>
+        <div id="liste">
+            <h4 class="titreli">Liste de Produits</h4>
+            <input type="text" placeholder="Rechercher un Produit" class="listepro">
+            <ul id="products">
+                <li>Ordinateur Portable</li>
+                <li>Tablette</li>
+                <li>Téléphone Mobile</li>
+                <li>Écran</li>
+                <li>Clavier</li>
+                <li>Souris</li>
+            </ul>
+        </div>
+        <script>
+            let searchInput = document.querySelector(".listepro");
+            let products = document.querySelectorAll("#products li");
+
+            searchInput.addEventListener("keyup", () => {
+                let value = searchInput.value.toLowerCase();
+                products.forEach((product) => {
+                    if (product.textContent.toLowerCase().includes(value)) {
+                        product.style.display = "block";
+                    } else {
+                        product.style.display = "none";
+                    }
+                });
+            });
+        </script>
+    </div>
+    <div class="ex12">
+        <h4>12. Responsive avec JavaScript :</h4>
+        <div class="container">
+            <div class="box1">box1</div>
+            <div class="box2">box2</div>
+            <div class="box3">box3</div>
+            <div class="box4">box4</div>
+        </div>
+        <script>
+            const boxes = document.querySelectorAll(".container div");
+            function adjustLayout() {
+                const width = window.innerWidth;
+
+                boxes.forEach(box => {
+                    if (width < 800) {
+                        box.style.flex = "1 1 100%";
+                    } else {
+                        box.style.flex = "1 1 45%";
+                    }
+                });
+            }
+            adjustLayout();
+            window.addEventListener("resize", adjustLayout);
+        </script>
+    </div>
+    <div class="ex13">
+        <h4>13. Animation de barre de progression :</h4>
+        <div class="exo13">
+            <div class="progresscont">
+                <div id="Bar"></div>
+            </div>
+            <button class="btnBar">Demarrer</button>
+        </div>
+        <script>
+            let bar = document.getElementById("Bar");
+            let btnBar = document.querySelector(".btnBar");
+
+            let progress = 0;
+            let interval;
+            btnBar.addEventListener("click", () => {
+                progress = 0;
+                bar.style.width = "0%";
+                interval = setInterval(() => {
+                    progress++;
+                    bar.style.width = progress + "%";
+                    if (progress >= 100) {
+                        bar.style.borderRadius = "10px";
+                        clearInterval(interval);
+                        bar.style.width = "100%";
+                        return
+                    }
+                }, 100);
+            })
+        </script>
+    </div>
+    <div class="ex14">
+        <h4>14. Drag and Drop :</h4>
+        <div class="container">
+            <div class="box-container" id="up">
+                <h3>Éléments</h3>
+                <div class="item" draggable="true">Item 1</div>
+                <div class="item" draggable="true">Item 2</div>
+                <div class="item" draggable="true">Item 3</div>
+            </div>
+
+            <div class="box-container" id="down">
+                <h3>Zone de dépôt</h3>
+            </div>
+        </div>
+
+        <script>
+            const items = document.querySelectorAll(".item");
+            const containers = document.querySelectorAll(".box-container");
+            let draggedItem = null;
+
+            // Drag events for items
+            items.forEach(item => {
+                item.addEventListener("dragstart", () => {
+                    draggedItem = item;
+                    setTimeout(() => {
+                        item.style.display = "none";
+                    }, 0);
+                });
+
+                item.addEventListener("dragend", () => {
+                    setTimeout(() => {
+                        draggedItem.style.display = "block";
+                        draggedItem = null;
+                    }, 0);
+                });
+            });
+
+            // Drag events for containers
+            containers.forEach(container => {
+                container.addEventListener("dragover", e => {
+                    e.preventDefault();
+                    container.classList.add("drag-over");
+                });
+
+                container.addEventListener("dragleave", () => {
+                    container.classList.remove("drag-over");
+                });
+
+                container.addEventListener("drop", () => {
+                    container.classList.remove("drag-over");
+                    if (draggedItem) {
+                        container.appendChild(draggedItem);
+                    }
+                });
+            });
+        </script>
+
+    </div>
+    <div class="ex15">
+        <h4>15. Thème clair/sombre :</h4>
+        <button class="theme-toggle" id="themeButton">Switch to Dark</button>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const body = document.body;
+                const themeButton = document.getElementById('themeButton');
+
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    body.classList.add('dark');
+                } else {
+                    body.classList.remove('dark');
+                }
+
+                function updateButtonText() {
+                    themeButton.textContent = body.classList.contains('dark')
+                        ? "Switch to Light"
+                        : "Switch to Dark";
+                }
+
+                updateButtonText();
+
+                themeButton.addEventListener('click', () => {
+                    body.classList.toggle('dark');
+                    localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+                    updateButtonText();
+                });
+            });
+        </script>
+
+    </div>
+</body>
+
+</html>

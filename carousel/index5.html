@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css5.css">
+    <title>Carousel</title>
+</head>
+<body>
+    <h4>5. Carousel d'images :</h4>
+        <div class="carousel">
+                    <button class="btn-left" onclick="precedent()"><</button>
+                    <img src="1.jpg" alt="image" id="image" width="200px" height="200px">
+                    <button class="btn-right" onclick="suivant()">></button>
+        </div>
+        <script>
+            const images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg"];
+            let index = 0;
+            function suivant() {
+                index++;
+                if (index >= images.length) index = 0;// retour au depart
+                document.getElementById("image").src = images[index];
+            }
+            function precedent() {
+                index--;
+                if (index < 0) index = images.length - 1;
+                document.getElementById("image").src = images[index];
+            }
+        </script>
+</body>
+</html>

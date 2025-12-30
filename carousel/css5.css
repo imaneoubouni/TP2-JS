@@ -1,0 +1,27 @@
+/*carousel image*/
+body{
+    margin-left: 40%;
+    margin-top: 10%;
+    background-color: aliceblue;
+}
+.carousel{
+    position: relative;
+}
+#image{
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px 3px rgba(97, 119, 130, 0.508)
+}
+.btn-left , .btn-right {
+    position: absolute;
+    top: 50%;
+    background: none;
+    font-size: larger;
+    border: none;
+}
+.btn-left:hover , .btn-right:hover {
+background-color: rgba(0,0,0,0.5);
+border-radius: 50%;
+}
+.btn-right{
+   left: 175px;
+}

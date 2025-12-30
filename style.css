@@ -1,0 +1,360 @@
+body{
+    background: #e7dafc;
+    margin: 40px;
+}
+h4{
+    font-size: 20px;
+}
+.fond{
+    text-align: center;
+    width: 100px;
+    height: 100px;
+    background-color: cornflowerblue;
+    border-radius: 20px;
+}
+.btn1{
+    background-color: cornflowerblue;
+    border: 1px solid rgb(129, 168, 241);
+    color: #ffffff;
+    border: none;
+    cursor:grab;
+}
+
+#btn2,.btn-soume{
+    background-color: rgb(37, 124, 29);
+    border: 1px solid rgb(191, 241, 129);
+    box-shadow: 0px 0px 4px 2px rgb(37, 124, 29) ;
+    width: 80px !important;
+    margin-left: 10px;
+    height: 30px;
+    color: #ffffff;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.champ1 input{
+    display: block;
+    margin-bottom: 20px; 
+    border-radius: 20px;
+    padding: 5px ;
+}
+.champ2 input{
+   background-color: rgba(0, 204, 255, 0.245);
+   border-radius: 50%;
+   width: 30px;
+   height: 30px;
+   margin-left: 9px;
+   transition: 0.2s;
+}
+.champ2 input:hover{
+   background-color: rgba(91, 131, 250, 0.981) ;
+   width: 31px;
+   height: 31px;
+}
+/*menu*/
+
+.dropdown {
+  background-color: #3498db;
+  color: white;
+  font-size: 20px;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.dropdown:hover {
+  background-color: #2980b9;
+}
+.panel {
+  display: none; 
+  top: 45px;
+  left: 0;
+  background-color: #f1f1f1;
+  border-radius: 6px;
+  min-width: 150px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.3s ease;
+}
+.panel .item {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: #333 ; 
+}
+.panel .item:hover {
+  background-color: #ddd;
+}
+
+/* Petite animation d'ouverture */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*Souris*/
+.exo8 .souris{
+    background-color: lightblue;
+    height: 200px;
+    width: 200px;
+    border-radius: 20px; 
+    margin-top: 10px;
+}
+/*to-do*/
+.btn-todo ,#closem,#openm{
+  background-color: blueviolet;
+  border: 1px solid rgb(81, 23, 136);
+  box-shadow:  0 0 5px rgb(121, 124, 130);
+  color: #ffffff;
+  height: 30px;
+  width: 80px;
+ border-radius: 5px;
+ cursor: pointer;
+}
+#todoInput ,.champx input{
+  height: 30px;
+  width: 200px;
+  border:  none;
+  box-shadow:  0 0 5px rgb(121, 124, 130);
+  border-radius: 5px;
+  padding-left: 10px;
+}
+.tache li{
+  box-shadow:  0 0 5px rgb(121, 124, 130);
+  background: #fcf9ff;
+  margin-left: -38px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+  height: 29px;
+  padding-left: 10px;
+}
+.tab{
+  background-color: rgb(199, 193, 209);
+  width: 300px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow:  0 0 5px rgb(33, 33, 34);
+}
+.tab h3{
+  text-align: center;
+  font-style: arial;
+  color: rgb(59, 8, 107);
+  font-size: 25px;
+  margin-top: -1px;
+}
+/*modal*/
+#modal{
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal-content{
+  background-color: #ddd;
+  width: 400px;
+  height: 200px;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  margin-left: 27%;
+  margin-top: 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+/*Filtrage de tableau*/
+#liste {
+  background: #ffffff;
+  width: 350px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.titreli {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333 ;
+  font-weight: 600;
+}
+
+.listepro {
+  width: 329px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.listepro:focus {
+  border-color: #d04ae2;
+}
+
+#products {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#products li {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f2f2f2;
+  color: #333 ; 
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+#products li:hover {
+  background: #d04ae2;
+  color: white;
+}
+
+/*ex12*/
+.container {
+  display: flex;
+  flex-wrap: wrap;  
+  gap: 10px;
+}
+
+.container div {
+  flex: 1 1 45%;     
+  min-width: 100px;
+  height: 100px;
+  background-color: lightblue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/*ex13*/
+.progresscont{
+  width: 300px;
+  height: 30px;
+  background-color: #ddd;
+  border: 1px solid darkorchid;
+  border-radius: 10px;
+
+}
+#Bar{
+  width: 0%;;
+  background-color: darkorchid;
+  height: 100%;
+  border-radius: 10px 0 0 10px;
+}
+.btnBar {
+  margin-top: 15px;
+  background-color: rgb(201, 129, 237);
+  padding: 5px  10px;
+  border: 1px solid darkorchid;
+  color: #4a0a53;
+  border-radius: 10px;
+  width: 100px;
+  cursor: pointer;
+}
+.exo13{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;}
+
+/*ex14*/
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.box-container {
+  width: 220px;
+  min-height: 280px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #f7f7f7;
+  border: 2px dashed #aaa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.box-container h3 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.ex14 .item {
+  width: 100%;
+  max-width: 160px;
+  height: 30px;         
+  min-height: 30px;    
+  padding: 8px 0;        
+  background: #4f2d85;
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  cursor: grab;
+  font-size: 14px;
+  box-sizing: border-box;
+  flex: 0 0 30px;        
+}
+
+.item:active {
+  cursor: grabbing;
+  opacity: 0.8;
+}
+
+
+.ex14 .box-container {
+  background: #eef5ff;
+  padding-bottom: 30px;
+}
+/* ex15 */
+body {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark {
+  background-color: #28252e !important;
+  color: #f1f1f1 !important;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p {
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.2) !important;
+}
+
+.theme-toggle  {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #4f2d85;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  margin-top: 20px;
+}
+
+.theme-toggle:hover {
+  background-color: #6b3fb8;
+}
+
+
+
+
+
